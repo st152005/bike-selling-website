@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Sell Your Bike</title>
+<style>
+
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+}
+
+body{
+  font-family: 'Poppins', sans-serif;
+  background: linear-gradient(135deg,#0f172a,#1e293b);
+  min-height:100vh;
+  display:flex;
+  flex-direction:column;
+  color:#333;
+}
+
+header{
+  width:100%;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  padding:20px 60px;
+  background:#0f172a;
+  color:white;
+  box-shadow:0 4px 10px rgba(0,0,0,0.3);
+}
+
+header h2{
+  font-size:22px;
+  font-weight:600;
+}
+
+nav a{
+  color:white;
+  margin-left:25px;
+  text-decoration:none;
+  font-weight:500;
+  transition:0.3s;
+}
+
+nav a:hover{
+  color:#ff4d00;
+}
+
+.container{
+  background:white;
+  width:400px;
+  max-width:95%;
+  padding:35px;
+  border-radius:16px;
+  margin:auto;
+  margin-top:60px;
+  box-shadow:0 20px 40px rgba(0,0,0,0.25);
+  animation:fadeIn 0.5s ease-in-out;
+}
+
+.container h2{
+  text-align:center;
+  margin-bottom:25px;
+  color:#111827;
+}
+
+input,
+select,
+textarea{
+  width:100%;
+  padding:12px 14px;
+  margin-bottom:15px;
+  border-radius:8px;
+  border:1px solid #d1d5db;
+  font-size:14px;
+  transition:0.3s;
+}
+
+input:focus,
+select:focus,
+textarea:focus{
+  outline:none;
+  border-color:#ff4d00;
+  box-shadow:0 0 0 3px rgba(255,77,0,0.2);
+}
+
+img{
+  width:100%;
+  height:200px;
+  object-fit:cover;
+  border-radius:12px;
+  margin-bottom:15px;
+  display:none;
+  box-shadow:0 10px 25px rgba(0,0,0,0.2);
+}
+
+button{
+  width:100%;
+  padding:14px;
+  border:none;
+  border-radius:10px;
+  background:linear-gradient(135deg,#ff4d00,#e63e00);
+  color:white;
+  font-size:16px;
+  font-weight:600;
+  cursor:pointer;
+  transition:0.3s;
+}
+
+button:hover{
+  transform:translateY(-2px);
+  box-shadow:0 8px 20px rgba(255,77,0,0.4);
+}
+
+button:disabled{
+  opacity:0.6;
+  cursor:not-allowed;
+}
+
+@keyframes fadeIn{
+  from{
+    opacity:0;
+    transform:translateY(20px);
+  }
+  to{
+    opacity:1;
+    transform:translateY(0);
+  }
+}
+
+@media(max-width:600px){
+  header{
+    flex-direction:column;
+    gap:10px;
+  }
+
+  nav{
+    display:flex;
+    flex-wrap:wrap;
+    justify-content:center;
+  }
+
+  .container{
+    margin-top:30px;
+  }
+}
+</style>
+</head>
+<body>
+<header>
+  <h2 class="logo">BikeMarket</h2>
+  <nav>
+    <a href="index.html">Home</a>
+    <a href="buy.html">Buy</a>
+    <a href="login.html">Logout</a>
+  </nav>
+</header>
+<div class="container">
+<h2>Sell Your Bike</h2>
+
+<input id="name" placeholder="Bike Model (e.g. R15)">
+<select id="brand">
+    <option value="">Select Brand</option>
+    <option>Yamaha</option>
+    <option>KTM</option>
+    <option>Bajaj</option>
+    <option>TVS</option>
+    <option>Honda</option>
+    <option>Royal Enfield</option>
+    <option>Suzuki</option>
+    <option>Hero</option>
+    <option>Jawa</option>
+</select>
+
+<input id="price" placeholder="Expected Price ₹">
+<input id="phone" placeholder="WhatsApp Number">
+<textarea id="desc" placeholder="Bike Description"></textarea>
+<input type="file" id="image" accept="image/*">
+<img id="preview" style="display:none">
+
+<button id="sellBtn" onclick="sellBike()">Post Bike</button>
+</div>
+
+<script>
+const API_BASE = "http://127.0.0.1:5000";
+
+const imageInput = document.getElementById("image");
+const preview = document.getElementById("preview");
+const sellBtn = document.getElementById("sellBtn");
+
+imageInput.onchange = e => {
+    const file = e.target.files[0];
+    if(file){
+        preview.src = URL.createObjectURL(file);
+        preview.style.display = "block";
+    }
+};
+
+async function sellBike(){
+
+    const name = document.getElementById("name").value.trim();
+    const brand = document.getElementById("brand").value;
+    const price = document.getElementById("price").value.trim();
+    const phone = document.getElementById("phone").value.trim();
+    const desc = document.getElementById("desc").value.trim();
+
+    if(!name || !brand || !price || !phone){
+        alert("Please fill required fields");
+        return;
+    }
+
+    if(!/^\d{10}$/.test(phone)){
+        alert("Enter valid 10-digit WhatsApp number");
+        return;
+    }
+
+    if(isNaN(price) || Number(price) <= 0){
+        alert("Enter valid price");
+        return;
+    }
+
+    if(imageInput.files.length === 0){
+        alert("Please select a bike image");
+        return;
+    }
+
+    const formData = new FormData();
+    formData.append("name", name);
+    formData.append("brand", brand);
+    formData.append("price", price);
+    formData.append("phone", phone);
+    formData.append("desc", desc);
+    formData.append("image", imageInput.files[0]);
+
+    try{
+        sellBtn.disabled = true;
+        sellBtn.textContent = "Posting...";
+
+        const res = await fetch(`${API_BASE}/sell`, {
+            method: "POST",
+            body: formData
+        });
+
+        const data = await res.json();
+
+        alert(data.message);
+
+        if(data.success){
+            document.getElementById("name").value = "";
+            document.getElementById("brand").value = "";
+            document.getElementById("price").value = "";
+            document.getElementById("phone").value = "";
+            document.getElementById("desc").value = "";
+            imageInput.value = "";
+            preview.style.display = "none";
+
+            window.location.href = `${API_BASE}/`;
+        }
+
+    } catch(error){
+        console.log("SELL ERROR:", error);
+        alert("Server not running ❌ Make sure Flask is running");
+    } finally {
+        sellBtn.disabled = false;
+        sellBtn.textContent = "Post Bike";
+    }
+}
+</script>
+</body>
+</html>

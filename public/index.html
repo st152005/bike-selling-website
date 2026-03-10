@@ -1,0 +1,466 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Bike Market</title>
+<style>
+
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+}
+
+body{
+  font-family: 'Poppins', sans-serif;
+  background:#f4f6f9;
+  color:#333;
+  line-height:1.6;
+}
+
+header{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  padding:20px 70px;
+  background:#0f172a;
+  color:white;
+  position:sticky;
+  top:0;
+  z-index:1000;
+  box-shadow:0 4px 10px rgba(0,0,0,0.2);
+}
+
+.logo{
+  font-size:22px;
+  font-weight:700;
+  letter-spacing:1px;
+}
+
+nav a{
+  color:white;
+  margin-left:30px;
+  text-decoration:none;
+  font-weight:500;
+  position:relative;
+  transition:0.3s ease;
+}
+
+nav a::after{
+  content:"";
+  position:absolute;
+  width:0%;
+  height:2px;
+  background:#ff4d00;
+  left:0;
+  bottom:-6px;
+  transition:0.3s;
+}
+
+nav a:hover{
+  color:#ff4d00;
+}
+
+nav a:hover::after{
+  width:100%;
+}
+
+.hero{
+  text-align:center;
+  padding:140px 20px;
+  background:linear-gradient(rgba(0,0,0,0.7),rgba(0,0,0,0.7)),
+  url("https://images.unsplash.com/photo-1558980664-10e7170b8a0c");
+  background-size:cover;
+  background-position:center;
+  color:white;
+}
+
+.hero h1{
+  font-size:48px;
+  margin-bottom:15px;
+  font-weight:700;
+}
+
+.hero p{
+  font-size:20px;
+  margin-bottom:35px;
+  opacity:0.9;
+}
+
+.hero input{
+  padding:15px;
+  width:280px;
+  border-radius:8px;
+  border:none;
+  outline:none;
+  font-size:15px;
+  margin-right:10px;
+  box-shadow:0 4px 10px rgba(0,0,0,0.2);
+}
+
+.hero button{
+  padding:15px 25px;
+  background:#ff4d00;
+  border:none;
+  color:white;
+  border-radius:8px;
+  cursor:pointer;
+  font-weight:600;
+  transition:0.3s ease;
+}
+
+.hero button:hover{
+  background:#e63e00;
+  transform:translateY(-3px);
+}
+
+.latest{
+  padding:90px 70px;
+  text-align:center;
+}
+
+.latest h2{
+  font-size:32px;
+  margin-bottom:10px;
+}
+
+.bike-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+  gap:35px;
+  margin-top:50px;
+}
+
+.bike-card{
+  background:white;
+  border-radius:16px;
+  overflow:hidden;
+  box-shadow:0 10px 30px rgba(0,0,0,0.08);
+  transition:0.3s ease;
+}
+
+.bike-card:hover{
+  transform:translateY(-10px);
+  box-shadow:0 20px 40px rgba(0,0,0,0.15);
+}
+
+.bike-card img{
+  width:100%;
+  height:220px;
+  object-fit:cover;
+}
+
+.bike-card h3{
+  margin:15px 0 5px;
+}
+
+.bike-card p{
+  color:#666;
+}
+
+.bike-card h4{
+  margin:10px 0;
+  color:#ff4d00;
+  font-size:20px;
+}
+
+.bike-card .whatsapp{
+  background:#25D366;
+  color:white;
+  padding:12px;
+  border:none;
+  width:85%;
+  border-radius:8px;
+  cursor:pointer;
+  margin:15px auto 20px;
+  font-weight:600;
+  transition:0.3s;
+  display:block;
+}
+
+.bike-card .whatsapp:hover{
+  background:#1ebe5d;
+}
+
+.cards{
+  display:flex;
+  justify-content:center;
+  gap:60px;
+  padding:100px 70px;
+}
+
+.card{
+  background:white;
+  padding:50px 30px;
+  width:300px;
+  border-radius:18px;
+  box-shadow:0 12px 30px rgba(0,0,0,0.08);
+  text-align:center;
+  transition:0.3s ease;
+}
+
+.card:hover{
+  transform:translateY(-12px);
+  box-shadow:0 25px 45px rgba(0,0,0,0.15);
+}
+
+.card h2{
+  margin-bottom:10px;
+}
+
+.card p{
+  margin-bottom:20px;
+  color:#666;
+}
+
+.card button{
+  padding:12px 25px;
+  border:none;
+  background:#ff4d00;
+  color:white;
+  border-radius:8px;
+  cursor:pointer;
+  font-weight:600;
+  transition:0.3s;
+}
+
+.card button:hover{
+  background:#e63e00;
+}
+
+.card a{
+  color:white;
+  text-decoration:none;
+}
+
+.features{
+  display:flex;
+  justify-content:center;
+  gap:100px;
+  background:#0f172a;
+  color:white;
+  padding:80px 20px;
+  text-align:center;
+}
+
+.features h3{
+  margin-bottom:10px;
+  font-size:22px;
+}
+
+.features p{
+  opacity:0.8;
+}
+
+.delete-btn{
+  background:#e11d48;
+  color:white;
+  padding:12px;
+  border:none;
+  width:85%;
+  border-radius:8px;
+  cursor:pointer;
+  margin:10px auto 20px;
+  font-weight:600;
+  display:block;
+  transition:0.3s;
+}
+
+.delete-btn:hover{
+  background:#0e0a0b;
+}
+
+footer{
+  text-align:center;
+  padding:30px;
+  background:#020617;
+  color:white;
+  margin-top:40px;
+  font-size:14px;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <h2 class="logo">BikeMarket</h2>
+  <nav>
+    <a href="buy.html">Buy</a>
+    <a href="sell.html">Sell</a>
+    <a href="login.html">Logout</a>
+  </nav>
+</header>
+
+<section class="hero">
+  <h1>Buy Certified Second-Hand Bikes</h1>
+  <p>300+ quality checks • Warranty • RC transfer</p>
+
+  <input id="search" placeholder="Search Brand (Yamaha, KTM)">
+<button onclick="searchBike()">Search</button>
+</section>
+
+<section class="cards">
+  <div class="card">
+    <h2>Buy Bike</h2>
+    <p>Verified sellers & refurbished bikes</p>
+    <button><a href="buy.html">Explore</a></button>
+  </div>
+
+  <div class="card">
+    <h2>Sell Bike</h2>
+    <p>Instant price & free inspection</p>
+    <button><a href="sell.html">Sell Now</a></button>
+  </div>
+</section>
+
+
+<section class="latest">
+    <h2>Latest Bikes</h2>
+    <div id="bikeGrid" class="bike-grid"></div>
+</section>
+
+
+
+<section class="features">
+  <div>
+    <h3>Easy Finance</h3>
+    <p>Instant EMI options</p>
+  </div>
+
+  <div>
+    <h3>300+ Checks</h3>
+    <p>Engine • Frame • Electronics</p>
+  </div>
+
+  <div>
+    <h3>RC Transfer</h3>
+    <p>Hassle-free paperwork</p>
+  </div>
+</section>
+
+<footer>
+  <p>© 2026 BikeMarket</p>
+</footer>
+<script>
+const API_BASE = "http://127.0.0.1:5000";  
+
+function searchBike(){
+
+    const searchValue = document
+        .getElementById("search")
+        .value
+        .toLowerCase()
+        .trim();
+
+    if(searchValue === ""){
+        alert("Please enter a bike brand");
+        return;
+    }
+
+    const brands = [
+        "yamaha",
+        "ktm",
+        "bajaj",
+        "honda",
+        "hero",
+        "tvs",
+        "royal",
+        "suzuki"
+    ];
+
+    if(brands.includes(searchValue)){
+
+        // open the brand page
+        window.location.href = "bikes.html?brand=" + searchValue;
+
+    }else{
+        alert("Brand not found ❌");
+    }
+
+}
+document.getElementById("search")
+.addEventListener("keypress", function(e){
+    if(e.key === "Enter"){
+        searchBike();
+    }
+});
+
+
+async function loadLatestBikes() {
+    try {
+        const res = await fetch(`${API_BASE}/bikes`);
+        const bikes = await res.json();
+
+        const grid = document.getElementById("bikeGrid");
+        grid.innerHTML = "";
+
+        if (!bikes || bikes.length === 0) {
+            grid.innerHTML = "<p style='grid-column:1/-1;text-align:center'>No bikes posted yet.</p>";
+            return;
+        }
+
+        bikes.reverse().forEach(b => {
+
+            const img = b.image 
+                ? `${API_BASE}/uploads/${b.image}` 
+                : "https://via.placeholder.com/300";
+
+            const card = document.createElement("div");
+            card.className = "bike-card";
+
+            card.innerHTML = `
+                <img src="${img}" alt="${b.name}">
+                <h3>${b.name}</h3>
+                <p>${b.brand}</p>
+                <h4>₹${b.price}</h4>
+                <button class="whatsapp">WhatsApp</button>
+                <button class="delete-btn">Delete</button>
+            `;
+
+            card.querySelector(".whatsapp").onclick = () => {
+                window.open(
+                    `https://wa.me/${b.phone}?text=Hi, I'm interested in ${b.name}`
+                );
+            };
+
+            card.querySelector(".delete-btn").onclick = () => {
+                deleteBike(b.id);
+            };
+
+            grid.appendChild(card);
+        });
+
+    } catch (err) {
+        console.error("Error loading bikes:", err);
+        document.getElementById("bikeGrid").innerHTML =
+            "<p style='grid-column:1/-1;text-align:center'>Failed to load bikes ❌</p>";
+    }
+}
+
+async function deleteBike(id){
+    if(!confirm("Are you sure you want to delete this bike?")) return;
+
+    try{
+        const res = await fetch(`${API_BASE}/delete/${id}`,{
+            method:"DELETE"
+        });
+
+        const data = await res.json();
+        alert(data.message);
+
+        if(data.success){
+            loadLatestBikes();
+        }
+
+    }catch(error){
+        console.log("DELETE ERROR:", error);
+        alert("Server error ❌ Make sure Flask is running");
+    }
+}
+
+document.addEventListener("DOMContentLoaded", loadLatestBikes);
+
+</script>
+</body>
+</html>

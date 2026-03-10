@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bikes</title>
+
+<style>
+body{
+    margin:0;
+    font-family:Arial, Helvetica, sans-serif;
+    background:#111;
+    color:white;
+}
+
+.title{
+    text-align:center;
+    padding:20px;
+    font-size:26px;
+    font-weight:bold;
+}
+
+.bike-list{
+    display:flex;
+    flex-wrap:wrap;
+    gap:25px;
+    justify-content:center;
+    padding:30px;
+}
+
+.card{
+    width:260px;
+    background:#1c1c1c;
+    border-radius:12px;
+    padding:12px;
+    text-align:center;
+    transition:.3s;
+    box-shadow:0 0 10px rgba(0,0,0,.6);
+}
+
+.card:hover{
+    transform:translateY(-8px);
+    box-shadow:0 10px 25px rgba(255,77,0,.4);
+}
+
+.card img{
+    width:100%;
+    border-radius:10px;
+}
+
+.price{
+    color:#00e676;
+    font-size:18px;
+    margin:5px 0;
+}
+
+
+button{
+    padding:9px 18px;
+    border:none;
+    background:#ff4d00;
+    color:white;
+    border-radius:6px;
+    cursor:pointer;
+}
+
+button:hover{
+    background:#ff2a00;
+}
+
+.back{
+    margin:15px;
+}
+</style>
+</head>
+
+<body>
+
+<button class="back" onclick="history.back()">⬅ Back</button>
+
+<div class="title" id="brandTitle"></div>
+
+<section class="bike-list" id="bikeContainer"></section>
+
+<script>
+
+const bikes = {
+
+    yamaha:[
+        {name:"R1", price:"₹10,00,000", img:"yamaha/r1.jpg"},
+        {name:"R15", price:"₹1,80,000", img:"yamaha/r15.jpg"},
+        {name:"MT 15", price:"₹1,70,000", img:"yamaha/MT_15.webp"}
+    ],
+
+    ktm:[
+        {name:"RC 200", price:"₹1,50,000", img:"ktm/rc-200.webp"},
+        {name:"Duke 390", price:"₹2,00,000", img:"ktm/duke200.jpg"},
+        {name:"RC 8", price:"₹7,00,000", img:"ktm/rc8.jpg"}
+    ],
+
+    bajaj:[
+        {name:"NS 200", price:"₹1,90,000", img:"bajaj/ns200.jpg"},
+        {name:"Dominar 400", price:"₹2,30,000", img:"bajaj/dominar400.jpg"},
+        {name:"RS 200", price:"₹1,90,000", img:"bajaj/rs200.jpg"}
+    ],
+
+    hero:[
+        {name:"Xpulse 200", price:"₹1,55,000", img:"hero/xpulse-200.jpg"},
+        {name:"Splendor Plus", price:"₹80,000", img:"hero/splendor.jpg"},
+        {name:"Karizma XMR", price:"₹1,75,000", img:"hero/Karizma-XMR.jpg"}
+    ],
+
+    honda:[
+        {name:"CB 300", price:"₹2,00,000", img:"honda/cb300.jpg"},
+        {name:"Hornet 2.0", price:"₹1,45,000", img:"honda/hornet2.0.jpg"},
+        {name:"Shine", price:"₹85,000", img:"honda/shine.jpg"}
+    ],
+
+    royal:[
+        {name:"Classic 350", price:"₹2,10,000", img:"RE/classic350.jpg"},
+        {name:"Hunter 350", price:"₹1,80,000", img:"RE/hunter350.jpg"},
+        {name:"GT 650", price:"₹3,60,000", img:"RE/gt650.jpg"}
+    ],
+
+    suzuki:[
+        {name:"Gixxer SF", price:"₹1,60,000", img:"suzuki/gixxer.jpg"},
+        {name:"Hayabusa", price:"₹16,50,000", img:"suzuki/hayabusa.jpg"},
+        {name:"Access 125", price:"₹90,000", img:"suzuki/access 125.jpg"}
+    ],
+
+    tvs:[
+        {name:"Apache RTR 160", price:"₹1,25,000", img:"tvs/RTR160.png"},
+        {name:"Ronin", price:"₹1,70,000", img:"tvs/ronin.jpg"},
+        {name:"Ntorq 125", price:"₹95,000", img:"tvs/ntorq125.jpg"}
+    ]
+
+};
+
+const params = new URLSearchParams(window.location.search);
+const brand = params.get("brand");
+
+document.getElementById("brandTitle").innerText = brand.toUpperCase()+" Bikes";
+
+const container = document.getElementById("bikeContainer");
+
+if(bikes[brand]){
+    bikes[brand].forEach(bike=>{
+        container.innerHTML += `
+        <div class="card">
+            <img src="${bike.img}">
+            <h3>${bike.name}</h3>
+            <div class="price">${bike.price}</div>
+            <button onclick="buyBike('${bike.name}')">Buy Now</button>
+        </div>`;
+    });
+}else{
+    container.innerHTML = "<h2>No bikes found</h2>";
+}
+
+function buyBike(name){
+    window.open(`https://wa.me/6369605816?text=I want to buy ${name}`,"_blank");
+}
+
+</script>
+
+</body>
+</html>
